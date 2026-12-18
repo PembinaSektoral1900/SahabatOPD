@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — SAHABAT OPD</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-sahabat-opd.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-so sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/img/logo-sahabat-opd.svg" alt="Logo SAHABAT OPD" width="34" height="34">
+        <span>SAHABAT OPD <span class="badge bg-warning text-dark ms-1">Admin</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="adminNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Lihat Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="materi.html">Pembelajaran</a></li>
+          <li class="nav-item"><a class="nav-link" href="kegiatan.html">Kegiatan</a></li>
+          <li class="nav-item"><a class="nav-link" href="armada.html">ARMADA</a></li>
+        </ul>
+        <div id="navAuthArea" class="d-flex align-items-center"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Dashboard Admin SAHABAT OPD</h1>
+          <p class="small text-muted mb-0">Kelola konten Berita, Materi, Kegiatan, ARMADA, Role User, dan pantau statistik kunjungan.</p>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="card-so admin-stat-card p-3">
+            <div class="small text-muted">Total Berita</div>
+            <div id="statBerita" class="h3 fw-bold mb-0">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card-so admin-stat-card accent-pink p-3">
+            <div class="small text-muted">Total Materi</div>
+            <div id="statMateri" class="h3 fw-bold mb-0">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card-so admin-stat-card accent-gold p-3">
+            <div class="small text-muted">Total Kegiatan</div>
+            <div id="statKegiatan" class="h3 fw-bold mb-0">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card-so admin-stat-card accent-navy p-3">
+            <div class="small text-muted">Log Kunjungan</div>
+            <div id="statVisits" class="h3 fw-bold mb-0">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav Tabs -->
+      <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabBerita" type="button" role="tab">
+            <i class="bi bi-newspaper me-1"></i>Berita
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabMateri" type="button" role="tab">
+            <i class="bi bi-book me-1"></i>Materi
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabKegiatan" type="button" role="tab">
+            <i class="bi bi-calendar-event me-1"></i>Kegiatan
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabArmada" type="button" role="tab">
+            <i class="bi bi-headset me-1"></i>ARMADA
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabUsers" type="button" role="tab">
+            <i class="bi bi-people me-1"></i>User &amp; Role
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabMonitoring" type="button" role="tab">
+            <i class="bi bi-graph-up me-1"></i>Monitoring
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- TAB BERITA -->
+        <div class="tab-pane fade show active" id="tabBerita" role="tabpanel">
+          <div class="card-so p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold mb-0">Manajemen Berita</h2>
+              <button type="button" class="btn btn-so-primary btn-sm" id="btnAddBerita">
+                <i class="bi bi-plus-lg me-1"></i>Tambah Berita
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Judul</th>
+                    <th>Tanggal Publikasi</th>
+                    <th class="text-end">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyBerita"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB MATERI -->
+        <div class="tab-pane fade" id="tabMateri" role="tabpanel">
+          <div class="card-so p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold mb-0">Manajemen Materi Pembelajaran</h2>
+              <button type="button" class="btn btn-so-primary btn-sm" id="btnAddMateri">
+                <i class="bi bi-plus-lg me-1"></i>Tambah Materi
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Tautan File</th>
+                    <th class="text-end">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyMateri"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB KEGIATAN -->
+        <div class="tab-pane fade" id="tabKegiatan" role="tabpanel">
+          <div class="card-so p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold mb-0">Manajemen Arsip Kegiatan</h2>
+              <button type="button" class="btn btn-so-primary btn-sm" id="btnAddKegiatan">
+                <i class="bi bi-plus-lg me-1"></i>Tambah Kegiatan
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Judul</th>
+                    <th>Tahun</th>
+                    <th>Jenis</th>
+                    <th>Tanggal</th>
+                    <th class="text-end">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyKegiatan"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB ARMADA -->
+        <div class="tab-pane fade" id="tabArmada" role="tabpanel">
+          <div class="card-so p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold mb-0">Manajemen Sesi ARMADA</h2>
+              <button type="button" class="btn btn-so-primary btn-sm" id="btnAddArmada">
+                <i class="bi bi-plus-lg me-1"></i>Tambah Sesi
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Kode Sesi</th>
+                    <th>Nama OPD</th>
+                    <th>Tanggal</th>
+                    <th class="text-end">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyArmada"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB USER & ROLE -->
+        <div class="tab-pane fade" id="tabUsers" role="tabpanel">
+          <div class="card-so p-4">
+            <h2 class="h5 fw-bold mb-3">Manajemen Role Pengguna</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nama Lengkap</th>
+                    <th>Instansi</th>
+                    <th>Role</th>
+                    <th>Terdaftar</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyUsers"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB MONITORING -->
+        <div class="tab-pane fade" id="tabMonitoring" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="card-so p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">Grafik Kunjungan per Halaman</h2>
+                <canvas id="visitChart" height="220"></canvas>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card-so p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">Aktivitas Terbaru (visit_logs)</h2>
+                <div class="table-responsive" style="max-height: 320px;">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Halaman</th>
+                        <th>Keterangan</th>
+                        <th>Waktu</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyVisits"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal CRUD Dinamis -->
+  <div class="modal fade" id="crudModal" tabindex="-1" aria-labelledby="crudModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="crudForm">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="crudModalTitle">Form Data</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="crudModalBody"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" id="btnCrudSave" class="btn btn-so-primary btn-sm">
+              <i class="bi bi-save me-1"></i>Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-so">
+    <div class="container text-center small">
+      &copy; 2026 SAHABAT OPD — BPS Provinsi Kepulauan Bangka Belitung.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module">
+    import { supabase, isSupabaseConfigured, STORAGE_BUCKET } from './assets/js/config.js';
+    import { requireAuth, initNavbarAuth } from './assets/js/auth.js';
+    import { formatTanggalID, formatWaktuID, escapeHtml, showAlert, compressImageToWebP, renderFallbackBanner } from './assets/js/utils.js';
+    import { DUMMY_BERITA, DUMMY_MATERI, DUMMY_KEGIATAN, DUMMY_ARMADA } from './assets/js/dummy-data.js';
+
+    const configured = isSupabaseConfigured();
+    if (configured) {
+      await requireAuth(['admin']);
+    } else {
+      renderFallbackBanner('main');
+    }
+    await initNavbarAuth();
+
+    const state = {
+      berita: [],
+      materi: [],
+      kegiatan: [],
+      armada: [],
+      users: [],
+      visits: []
+    };
+
+    let activeEntity = null;
+    let activeEditId = null;
+    let visitChartInstance = null;
+    const crudModal = new bootstrap.Modal(document.getElementById('crudModal'));
+
+    async function uploadImageIfSelected(fileInputId, folder) {
+      const input = document.getElementById(fileInputId);
+      const file = input?.files?.[0];
+      if (!file) return null;
+
+      if (!configured) {
+        return URL.createObjectURL(file);
+      }
+
+      const webpBlob = await compressImageToWebP(file, 1200, 0.8);
+      const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;
+      const { error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(fileName, webpBlob, { contentType: 'image/webp', upsert: false });
+
+      if (error) throw error;
+      const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
+      return data.publicUrl;
+    }
+
+    async function loadAllData() {
+      if (!configured) {
+        state.berita = [...DUMMY_BERITA];
+        state.materi = [...DUMMY_MATERI];
+        state.kegiatan = [...DUMMY_KEGIATAN];
+        state.armada = [...DUMMY_ARMADA];
+        state.users = [
+          { id: 'u-1', full_name: 'Admin Pembinaan BPS', instansi: 'BPS Prov. Babel', role: 'admin', created_at: '2026-01-10' },
+          { id: 'u-2', full_name: 'PIC Diskominfo', instansi: 'Diskominfo Prov. Babel', role: 'opd', created_at: '2026-02-01' }
+        ];
+        state.visits = [
+          { halaman: 'index.html', keterangan: null, visited_at: new Date().toISOString() },
+          { halaman: 'materi.html', keterangan: 'Klik Materi: Pedoman Umum EPSS', visited_at: new Date().toISOString() },
+          { halaman: 'kegiatan.html', keterangan: null, visited_at: new Date().toISOString() },
+          { halaman: 'armada.html', keterangan: null, visited_at: new Date().toISOString() },
+          { halaman: 'materi.html', keterangan: null, visited_at: new Date().toISOString() }
+        ];
+        renderAll();
+        return;
+      }
+
+      const [bRes, mRes, kRes, aRes, uRes, vRes] = await Promise.all([
+        supabase.from('berita').select('*').order('tanggal_publikasi', { ascending: false }),
+        supabase.from('materi').select('*').order('created_at', { ascending: false }),
+        supabase.from('kegiatan').select('*').order('tanggal', { ascending: false }),
+        supabase.from('armada_sessions').select('*').order('tanggal', { ascending: false }),
+        supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+        supabase.from('visit_logs').select('*').order('visited_at', { ascending: false }).limit(200)
+      ]);
+
+      state.berita = bRes.data || [];
+      state.materi = mRes.data || [];
+      state.kegiatan = kRes.data || [];
+      state.armada = aRes.data || [];
+      state.users = uRes.data || [];
+      state.visits = vRes.data || [];
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('statBerita').textContent = state.berita.length;
+      document.getElementById('statMateri').textContent = state.materi.length;
+      document.getElementById('statKegiatan').textContent = state.kegiatan.length;
+      document.getElementById('statVisits').textContent = state.visits.length;
+
+      renderBeritaTable();
+      renderMateriTable();
+      renderKegiatanTable();
+      renderArmadaTable();
+      renderUsersTable();
+      renderMonitoring();
+    }
+
+    function renderBeritaTable() {
+      const tbody = document.getElementById('tbodyBerita');
+      tbody.innerHTML = state.berita.length ? state.berita.map((b) => `
+        <tr>
+          <td class="fw-semibold">${escapeHtml(b.judul)}</td>
+          <td class="small text-muted">${formatTanggalID(b.tanggal_publikasi)}</td>
+          <td class="text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="window.editItem('berita', '${escapeHtml(b.id)}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-outline-danger btn-sm" onclick="window.deleteItem('berita', '${escapeHtml(b.id)}')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="3" class="text-center text-muted py-3">Belum ada berita.</td></tr>`;
+    }
+
+    function renderMateriTable() {
+      const tbody = document.getElementById('tbodyMateri');
+      tbody.innerHTML = state.materi.length ? state.materi.map((m) => `
+        <tr>
+          <td class="fw-semibold">${escapeHtml(m.judul)}</td>
+          <td><span class="badge badge-so-blue">${escapeHtml(m.kategori)}</span></td>
+          <td><a href="${escapeHtml(m.file_url)}" target="_blank" rel="noopener noreferrer" class="small">Buka Link</a></td>
+          <td class="text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="window.editItem('materi', '${escapeHtml(m.id)}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-outline-danger btn-sm" onclick="window.deleteItem('materi', '${escapeHtml(m.id)}')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="text-center text-muted py-3">Belum ada materi.</td></tr>`;
+    }
+
+    function renderKegiatanTable() {
+      const tbody = document.getElementById('tbodyKegiatan');
+      tbody.innerHTML = state.kegiatan.length ? state.kegiatan.map((k) => `
+        <tr>
+          <td class="fw-semibold">${escapeHtml(k.judul)}</td>
+          <td>${escapeHtml(k.tahun)}</td>
+          <td><span class="badge badge-so-pink">${escapeHtml(k.jenis)}</span></td>
+          <td class="small text-muted">${formatTanggalID(k.tanggal)}</td>
+          <td class="text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="window.editItem('kegiatan', '${escapeHtml(k.id)}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-outline-danger btn-sm" onclick="window.deleteItem('kegiatan', '${escapeHtml(k.id)}')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" class="text-center text-muted py-3">Belum ada kegiatan.</td></tr>`;
+    }
+
+    function renderArmadaTable() {
+      const tbody = document.getElementById('tbodyArmada');
+      tbody.innerHTML = state.armada.length ? state.armada.map((a) => `
+        <tr>
+          <td><span class="badge badge-so-navy">${escapeHtml(a.kode_sesi)}</span></td>
+          <td class="fw-semibold">${escapeHtml(a.nama_opd)}</td>
+          <td class="small text-muted">${formatTanggalID(a.tanggal)}</td>
+          <td class="text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="window.editItem('armada', '${escapeHtml(a.id)}')"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-outline-danger btn-sm" onclick="window.deleteItem('armada', '${escapeHtml(a.id)}')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="text-center text-muted py-3">Belum ada sesi ARMADA.</td></tr>`;
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('tbodyUsers');
+      tbody.innerHTML = state.users.length ? state.users.map((u) => `
+        <tr>
+          <td class="fw-semibold">${escapeHtml(u.full_name || '-')}</td>
+          <td>${escapeHtml(u.instansi || '-')}</td>
+          <td>
+            <select class="form-select form-select-sm w-auto" onchange="window.updateUserRole('${escapeHtml(u.id)}', this.value)">
+              <option value="opd" ${u.role === 'opd' ? 'selected' : ''}>opd</option>
+              <option value="bps" ${u.role === 'bps' ? 'selected' : ''}>bps</option>
+              <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>admin</option>
+            </select>
+          </td>
+          <td class="small text-muted">${formatTanggalID(u.created_at)}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="text-center text-muted py-3">Belum ada pengguna terdaftar.</td></tr>`;
+    }
+
+    function renderMonitoring() {
+      const tbody = document.getElementById('tbodyVisits');
+      tbody.innerHTML = state.visits.slice(0, 20).map((v) => `
+        <tr>
+          <td><code>${escapeHtml(v.halaman)}</code></td>
+          <td class="small text-muted">${escapeHtml(v.keterangan || '-')}</td>
+          <td class="small text-muted">${formatWaktuID(v.visited_at)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="3" class="text-center text-muted py-3">Belum ada aktivitas tercatat.</td></tr>`;
+
+      const counts = state.visits.reduce((acc, v) => {
+        acc[v.halaman] = (acc[v.halaman] || 0) + 1;
+        return acc;
+      }, {});
+
+      const labels = Object.keys(counts);
+      const values = Object.values(counts);
+
+      const ctx = document.getElementById('visitChart').getContext('2d');
+      if (visitChartInstance) visitChartInstance.destroy();
+      visitChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            label: 'Jumlah Kunjungan',
+            data: values.length ? values : [0],
+            backgroundColor: ['#0f1740', '#2563eb', '#e11d74', '#f59e0b'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+
+    function openFormModal(entity, item = null) {
+      activeEntity = entity;
+      activeEditId = item?.id || null;
+      const body = document.getElementById('crudModalBody');
+      const title = document.getElementById('crudModalTitle');
+
+      if (entity === 'berita') {
+        title.textContent = item ? 'Edit Berita' : 'Tambah Berita';
+        body.innerHTML = `
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Judul Berita</label>
+            <input type="text" id="fJudul" class="form-control" value="${escapeHtml(item?.judul || '')}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Tanggal Publikasi</label>
+            <input type="date" id="fTanggal" class="form-control" value="${escapeHtml(item?.tanggal_publikasi || new Date().toISOString().slice(0, 10))}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Ringkasan</label>
+            <textarea id="fRingkasan" class="form-control" rows="2" required>${escapeHtml(item?.ringkasan || '')}</textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Konten Lengkap</label>
+            <textarea id="fKonten" class="form-control" rows="4" required>${escapeHtml(item?.konten || '')}</textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">URL Gambar (atau unggah baru di bawah)</label>
+            <input type="url" id="fGambarUrl" class="form-control" value="${escapeHtml(item?.gambar_url || '')}" placeholder="https://...">
+          </div>
+          <div>
+            <label class="form-label small fw-semibold">Unggah Gambar (Otomatis kompres ke WebP)</label>
+            <input type="file" id="fFile" class="form-control" accept="image/*">
+          </div>
+        `;
+      } else if (entity === 'materi') {
+        title.textContent = item ? 'Edit Materi' : 'Tambah Materi';
+        const cats = ['Kebijakan', 'Juknis', 'Standar Data', 'Proses Bisnis', 'Kualitas Data', 'Rekomendasi', 'SSN'];
+        body.innerHTML = `
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Judul Materi</label>
+            <input type="text" id="fJudul" class="form-control" value="${escapeHtml(item?.judul || '')}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Kategori</label>
+            <select id="fKategori" class="form-select" required>
+              ${cats.map((c) => `<option value="${c}" ${item?.kategori === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Deskripsi</label>
+            <textarea id="fDeskripsi" class="form-control" rows="3" required>${escapeHtml(item?.deskripsi || '')}</textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">URL File Materi (Google Drive / PDF)</label>
+            <input type="url" id="fFileUrl" class="form-control" value="${escapeHtml(item?.file_url || '')}" placeholder="https://drive.google.com/..." required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">URL Thumbnail (opsional)</label>
+            <input type="url" id="fThumbUrl" class="form-control" value="${escapeHtml(item?.thumbnail_url || '')}" placeholder="https://...">
+          </div>
+          <div>
+            <label class="form-label small fw-semibold">Unggah Thumbnail Baru (WebP)</label>
+            <input type="file" id="fFile" class="form-control" accept="image/*">
+          </div>
+        `;
+      } else if (entity === 'kegiatan') {
+        title.textContent = item ? 'Edit Kegiatan' : 'Tambah Kegiatan';
+        const links = item?.links || {};
+        body.innerHTML = `
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label small fw-semibold">Judul Kegiatan</label>
+              <input type="text" id="fJudul" class="form-control" value="${escapeHtml(item?.judul || '')}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Tahun</label>
+              <input type="number" id="fTahun" class="form-control" value="${escapeHtml(item?.tahun || 2026)}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Jenis Kegiatan</label>
+              <select id="fJenis" class="form-select" required>
+                <option value="Pembinaan" ${item?.jenis === 'Pembinaan' ? 'selected' : ''}>Pembinaan</option>
+                <option value="Lokus Prioritas" ${item?.jenis === 'Lokus Prioritas' ? 'selected' : ''}>Lokus Prioritas</option>
+                <option value="Internalisasi" ${item?.jenis === 'Internalisasi' ? 'selected' : ''}>Internalisasi</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Tanggal</label>
+              <input type="date" id="fTanggal" class="form-control" value="${escapeHtml(item?.tanggal || new Date().toISOString().slice(0, 10))}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Lokasi</label>
+              <input type="text" id="fLokasi" class="form-control" value="${escapeHtml(item?.lokasi || '')}" placeholder="Aula BPS / Zoom">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Deskripsi</label>
+              <textarea id="fDeskripsi" class="form-control" rows="2" required>${escapeHtml(item?.deskripsi || '')}</textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Foto Dokumentasi (WebP)</label>
+              <input type="file" id="fFile" class="form-control mb-2" accept="image/*">
+              <input type="url" id="fFotoUrl" class="form-control form-control-sm" value="${escapeHtml(item?.foto_url || '')}" placeholder="Atau tempel URL foto...">
+            </div>
+            <div class="col-12"><hr class="my-1"><div class="small fw-bold text-primary">Tautan Pendukung (Opsional)</div></div>
+            <div class="col-md-6"><input type="url" id="lUndangan" class="form-control form-control-sm" placeholder="URL Undangan" value="${escapeHtml(links.undangan || '')}"></div>
+            <div class="col-md-6"><input type="url" id="lMateri" class="form-control form-control-sm" placeholder="URL Materi" value="${escapeHtml(links.materi || '')}"></div>
+            <div class="col-md-6"><input type="url" id="lDaftarHadir" class="form-control form-control-sm" placeholder="URL Daftar Hadir" value="${escapeHtml(links.daftar_hadir || '')}"></div>
+            <div class="col-md-6"><input type="url" id="lNotulen" class="form-control form-control-sm" placeholder="URL Notulen" value="${escapeHtml(links.notulen || '')}"></div>
+            <div class="col-md-6"><input type="url" id="lDokumentasi" class="form-control form-control-sm" placeholder="URL Dokumentasi" value="${escapeHtml(links.dokumentasi || '')}"></div>
+            <div class="col-md-6"><input type="url" id="lYoutube" class="form-control form-control-sm" placeholder="URL YouTube" value="${escapeHtml(links.youtube || '')}"></div>
+            <div class="col-12"><input type="url" id="lSurvei" class="form-control form-control-sm" placeholder="URL Survei / Evaluasi" value="${escapeHtml(links.survei || '')}"></div>
+          </div>
+        `;
+      } else if (entity === 'armada') {
+        title.textContent = item ? 'Edit Sesi ARMADA' : 'Tambah Sesi ARMADA';
+        body.innerHTML = `
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Kode Sesi</label>
+            <input type="text" id="fKode" class="form-control" value="${escapeHtml(item?.kode_sesi || '')}" placeholder="ARMADA#1" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Nama OPD</label>
+            <input type="text" id="fOpd" class="form-control" value="${escapeHtml(item?.nama_opd || '')}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Tanggal</label>
+            <input type="date" id="fTanggal" class="form-control" value="${escapeHtml(item?.tanggal || new Date().toISOString().slice(0, 10))}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">URL Materi</label>
+            <input type="url" id="fMateriUrl" class="form-control" value="${escapeHtml(item?.materi_url || '')}" placeholder="https://...">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">URL Metadata</label>
+            <input type="url" id="fMetadataUrl" class="form-control" value="${escapeHtml(item?.metadata_url || '')}" placeholder="https://...">
+          </div>
+          <div>
+            <label class="form-label small fw-semibold">URL Feedback</label>
+            <input type="url" id="fFeedbackUrl" class="form-control" value="${escapeHtml(item?.feedback_url || '')}" placeholder="https://...">
+          </div>
+        `;
+      }
+
+      crudModal.show();
+    }
+
+    document.getElementById('crudForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnCrudSave');
+      btn.disabled = true;
+
+      try {
+        let table = activeEntity === 'armada' ? 'armada_sessions' : activeEntity;
+        let payload = {};
+
+        if (activeEntity === 'berita') {
+          const uploadedUrl = await uploadImageIfSelected('fFile', 'berita');
+          payload = {
+            judul: document.getElementById('fJudul').value.trim(),
+            tanggal_publikasi: document.getElementById('fTanggal').value,
+            ringkasan: document.getElementById('fRingkasan').value.trim(),
+            konten: document.getElementById('fKonten').value.trim(),
+            gambar_url: uploadedUrl || document.getElementById('fGambarUrl').value.trim()
+          };
+        } else if (activeEntity === 'materi') {
+          const uploadedUrl = await uploadImageIfSelected('fFile', 'materi');
+          payload = {
+            judul: document.getElementById('fJudul').value.trim(),
+            kategori: document.getElementById('fKategori').value,
+            deskripsi: document.getElementById('fDeskripsi').value.trim(),
+            file_url: document.getElementById('fFileUrl').value.trim(),
+            thumbnail_url: uploadedUrl || document.getElementById('fThumbUrl').value.trim()
+          };
+        } else if (activeEntity === 'kegiatan') {
+          const uploadedUrl = await uploadImageIfSelected('fFile', 'kegiatan');
+          const rawLinks = {
+            undangan: document.getElementById('lUndangan').value.trim(),
+            materi: document.getElementById('lMateri').value.trim(),
+            daftar_hadir: document.getElementById('lDaftarHadir').value.trim(),
+            notulen: document.getElementById('lNotulen').value.trim(),
+            dokumentasi: document.getElementById('lDokumentasi').value.trim(),
+            youtube: document.getElementById('lYoutube').value.trim(),
+            survei: document.getElementById('lSurvei').value.trim()
+          };
+          const links = Object.fromEntries(Object.entries(rawLinks).filter(([, v]) => Boolean(v)));
+          payload = {
+            judul: document.getElementById('fJudul').value.trim(),
+            tahun: Number(document.getElementById('fTahun').value),
+            jenis: document.getElementById('fJenis').value,
+            tanggal: document.getElementById('fTanggal').value,
+            lokasi: document.getElementById('fLokasi').value.trim(),
+            deskripsi: document.getElementById('fDeskripsi').value.trim(),
+            foto_url: uploadedUrl || document.getElementById('fFotoUrl').value.trim(),
+            links
+          };
+        } else if (activeEntity === 'armada') {
+          payload = {
+            kode_sesi: document.getElementById('fKode').value.trim(),
+            nama_opd: document.getElementById('fOpd').value.trim(),
+            tanggal: document.getElementById('fTanggal').value,
+            materi_url: document.getElementById('fMateriUrl').value.trim(),
+            metadata_url: document.getElementById('fMetadataUrl').value.trim(),
+            feedback_url: document.getElementById('fFeedbackUrl').value.trim()
+          };
+        }
+
+        if (!configured) {
+          if (activeEditId) {
+            const idx = state[activeEntity].findIndex((x) => x.id === activeEditId);
+            if (idx !== -1) state[activeEntity][idx] = { ...state[activeEntity][idx], ...payload };
+          } else {
+            state[activeEntity].unshift({ id: `demo-${Date.now()}`, ...payload });
+          }
+          renderAll();
+          crudModal.hide();
+          showAlert('Data berhasil diperbarui (Mode Demo).', 'success');
+          return;
+        }
+
+        if (activeEditId) {
+          const { error } = await supabase.from(table).update(payload).eq('id', activeEditId);
+          if (error) throw error;
+          showAlert('Data berhasil diperbarui.', 'success');
+        } else {
+          const { error } = await supabase.from(table).insert([payload]);
+          if (error) throw error;
+          showAlert('Data berhasil ditambahkan.', 'success');
+        }
+
+        crudModal.hide();
+        await loadAllData();
+      } catch (err) {
+        showAlert(err.message || 'Terjadi kesalahan saat menyimpan data.', 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    window.editItem = (entity, id) => {
+      const item = state[entity].find((x) => x.id === id);
+      if (item) openFormModal(entity, item);
+    };
+
+    window.deleteItem = async (entity, id) => {
+      if (!confirm('Yakin ingin menghapus data ini?')) return;
+      if (!configured) {
+        state[entity] = state[entity].filter((x) => x.id !== id);
+        renderAll();
+        showAlert('Data dihapus (Mode Demo).', 'warning');
+        return;
+      }
+      const table = entity === 'armada' ? 'armada_sessions' : entity;
+      const { error } = await supabase.from(table).delete().eq('id', id);
+      if (error) {
+        showAlert(error.message || 'Gagal menghapus data.', 'danger');
+        return;
+      }
+      showAlert('Data berhasil dihapus.', 'success');
+      await loadAllData();
+    };
+
+    window.updateUserRole = async (userId, newRole) => {
+      if (!configured) {
+        const user = state.users.find((u) => u.id === userId);
+        if (user) user.role = newRole;
+        showAlert(`Role diubah menjadi ${newRole} (Mode Demo).`, 'info');
+        return;
+      }
+      const { error } = await supabase.from('profiles').update({ role: newRole }).eq('id', userId);
+      if (error) {
+        showAlert(error.message || 'Gagal memperbarui role.', 'danger');
+        return;
+      }
+      showAlert(`Role pengguna diperbarui ke ${newRole}.`, 'success');
+    };
+
+    document.getElementById('btnAddBerita').addEventListener('click', () => openFormModal('berita'));
+    document.getElementById('btnAddMateri').addEventListener('click', () => openFormModal('materi'));
+    document.getElementById('btnAddKegiatan').addEventListener('click', () => openFormModal('kegiatan'));
+    document.getElementById('btnAddArmada').addEventListener('click', () => openFormModal('armada'));
+
+    await loadAllData();
+  </script>
+</body>
+</html>
+

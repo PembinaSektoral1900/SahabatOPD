@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — SAHABAT OPD</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-sahabat-opd.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-so">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/img/logo-sahabat-opd.svg" alt="Logo SAHABAT OPD" width="34" height="34">
+        <span>SAHABAT OPD</span>
+      </a>
+      <a href="index.html" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda
+      </a>
+    </div>
+  </nav>
+
+  <main class="d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+          <div id="configWarning" class="alert alert-warning d-none small mb-3">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+            <strong>Mode Demo:</strong> Kredensial Supabase belum diisi di <code>assets/js/config.js</code>. Anda tetap dapat melihat pratinjau <a href="admin.html" class="alert-link">Panel Admin (Demo)</a>.
+          </div>
+
+          <div class="card-so p-4 p-md-5">
+            <div class="text-center mb-4">
+              <img src="assets/img/logo-sahabat-opd.svg" alt="Logo SAHABAT OPD" width="52" height="52" class="mb-2">
+              <h1 class="h4 fw-bold mb-1">Portal Akun SAHABAT OPD</h1>
+              <p class="small text-muted mb-0">BPS Provinsi Kepulauan Bangka Belitung</p>
+            </div>
+
+            <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded-3" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-semibold" id="tab-login" data-bs-toggle="pill" data-bs-target="#pane-login" type="button" role="tab">Masuk</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link fw-semibold" id="tab-register" data-bs-toggle="pill" data-bs-target="#pane-register" type="button" role="tab">Daftar Akun</button>
+              </li>
+            </ul>
+
+            <div id="authAlert" class="alert d-none small" role="alert"></div>
+
+            <div class="tab-content">
+              <!-- Form Login -->
+              <div class="tab-pane fade show active" id="pane-login" role="tabpanel">
+                <form id="loginForm">
+                  <div class="mb-3">
+                    <label for="loginEmail" class="form-label small fw-semibold">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="nama@instansi.go.id" required>
+                  </div>
+                  <div class="mb-4">
+                    <label for="loginPassword" class="form-label small fw-semibold">Kata Sandi</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan kata sandi" required>
+                  </div>
+                  <button type="submit" id="btnLogin" class="btn btn-so-primary w-100 py-2">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+                  </button>
+                </form>
+              </div>
+
+              <!-- Form Register -->
+              <div class="tab-pane fade" id="pane-register" role="tabpanel">
+                <form id="registerForm">
+                  <div class="mb-3">
+                    <label for="regName" class="form-label small fw-semibold">Nama Lengkap</label>
+                    <input type="text" id="regName" class="form-control" placeholder="Nama lengkap PIC" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="regInstansi" class="form-label small fw-semibold">Asal Instansi / OPD</label>
+                    <input type="text" id="regInstansi" class="form-control" placeholder="Misal: Diskominfo Prov. Babel" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="regEmail" class="form-label small fw-semibold">Email</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="nama@instansi.go.id" required>
+                  </div>
+                  <div class="mb-4">
+                    <label for="regPassword" class="form-label small fw-semibold">Kata Sandi (min. 6 karakter)</label>
+                    <input type="password" id="regPassword" class="form-control" minlength="6" required>
+                  </div>
+                  <button type="submit" id="btnRegister" class="btn btn-so-accent w-100 py-2">
+                    <i class="bi bi-person-plus me-1"></i>Buat Akun Baru
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-so">
+    <div class="container text-center small">
+      &copy; 2026 SAHABAT OPD — BPS Provinsi Kepulauan Bangka Belitung.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { isSupabaseConfigured } from './assets/js/config.js';
+    import { loginWithEmail, registerWithEmail, getCurrentUserProfile } from './assets/js/auth.js';
+
+    const authAlert = document.getElementById('authAlert');
+    const configWarning = document.getElementById('configWarning');
+
+    function showAuthAlert(msg, type = 'danger') {
+      authAlert.className = `alert alert-${type} small`;
+      authAlert.textContent = msg;
+      authAlert.classList.remove('d-none');
+    }
+
+    if (!isSupabaseConfigured()) {
+      configWarning.classList.remove('d-none');
+    } else {
+      const existingProfile = await getCurrentUserProfile();
+      if (existingProfile) {
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+        window.location.href = redirect || (existingProfile.role === 'admin' ? 'admin.html' : 'index.html');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authAlert.classList.add('d-none');
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+
+      try {
+        await loginWithEmail(
+          document.getElementById('loginEmail').value.trim(),
+          document.getElementById('loginPassword').value
+        );
+        const profile = await getCurrentUserProfile();
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+        window.location.href = redirect || (profile?.role === 'admin' ? 'admin.html' : 'index.html');
+      } catch (err) {
+        showAuthAlert(err.message || 'Gagal masuk. Periksa kembali email dan kata sandi Anda.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authAlert.classList.add('d-none');
+      const btn = document.getElementById('btnRegister');
+      btn.disabled = true;
+
+      try {
+        await registerWithEmail({
+          fullName: document.getElementById('regName').value.trim(),
+          instansi: document.getElementById('regInstansi').value.trim(),
+          email: document.getElementById('regEmail').value.trim(),
+          password: document.getElementById('regPassword').value
+        });
+        showAuthAlert('Pendaftaran berhasil! Silakan cek email verifikasi (jika diaktifkan) lalu masuk.', 'success');
+        document.getElementById('registerForm').reset();
+      } catch (err) {
+        showAuthAlert(err.message || 'Gagal mendaftar akun baru.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+

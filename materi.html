@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelajaran Mandiri — SAHABAT OPD</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-sahabat-opd.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-so sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/img/logo-sahabat-opd.svg" alt="Logo SAHABAT OPD" width="34" height="34">
+        <span>SAHABAT OPD</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="materi.html">Pembelajaran</a></li>
+          <li class="nav-item"><a class="nav-link" href="kegiatan.html">Kegiatan</a></li>
+          <li class="nav-item"><a class="nav-link" href="armada.html">ARMADA</a></li>
+        </ul>
+        <div id="navAuthArea" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-so-gold btn-sm px-3">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header-so">
+      <div class="container">
+        <span class="badge bg-warning text-dark fw-semibold mb-2">Katalog Pembelajaran Mandiri</span>
+        <h1 class="h2 fw-bold mb-1">Materi Pembinaan Statistik Sektoral</h1>
+        <p class="text-white-50 mb-0">Akses modul kebijakan, petunjuk teknis, standar data, proses bisnis, dan panduan kualitas data OPD.</p>
+      </div>
+    </header>
+
+    <section class="py-5">
+      <div class="container">
+        <!-- Filter & Search -->
+        <div class="card-so p-3 p-md-4 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="search" id="searchMateri" class="form-control" placeholder="Cari judul atau deskripsi materi...">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <select id="filterKategori" class="form-select">
+                <option value="">Semua Kategori</option>
+                <option value="Kebijakan">Kebijakan</option>
+                <option value="Juknis">Juknis</option>
+                <option value="Standar Data">Standar Data</option>
+                <option value="Proses Bisnis">Proses Bisnis</option>
+                <option value="Kualitas Data">Kualitas Data</option>
+                <option value="Rekomendasi">Rekomendasi</option>
+                <option value="SSN">SSN</option>
+              </select>
+            </div>
+            <div class="col-md-2 text-md-end">
+              <span id="materiCount" class="badge badge-so-navy py-2 px-3 w-100">0 Materi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Materi -->
+        <div id="materiGrid" class="row g-4">
+          <div class="col-12 text-center py-5 text-muted">
+            <div class="spinner-border spinner-border-sm me-2" role="status"></div>Memuat katalog materi...
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-so">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <span>&copy; 2026 SAHABAT OPD — BPS Provinsi Kepulauan Bangka Belitung.</span>
+      <a href="index.html">Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { supabase, isSupabaseConfigured } from './assets/js/config.js';
+    import { initNavbarAuth } from './assets/js/auth.js';
+    import { trackVisit } from './assets/js/tracker.js';
+    import { escapeHtml, renderFallbackBanner } from './assets/js/utils.js';
+    import { DUMMY_MATERI } from './assets/js/dummy-data.js';
+
+    let allMateri = [];
+
+    const searchInput = document.getElementById('searchMateri');
+    const kategoriSelect = document.getElementById('filterKategori');
+    const materiGrid = document.getElementById('materiGrid');
+    const materiCount = document.getElementById('materiCount');
+
+    // Baca query param ?kategori=... jika ada
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('kategori')) {
+      kategoriSelect.value = params.get('kategori');
+    }
+
+    function renderMateri() {
+      const q = searchInput.value.trim().toLowerCase();
+      const kat = kategoriSelect.value;
+
+      const filtered = allMateri.filter((m) => {
+        const matchKat = !kat || m.kategori === kat;
+        const matchText =
+          !q ||
+          (m.judul || '').toLowerCase().includes(q) ||
+          (m.deskripsi || '').toLowerCase().includes(q);
+        return matchKat && matchText;
+      });
+
+      materiCount.textContent = `${filtered.length} Materi`;
+
+      if (!filtered.length) {
+        materiGrid.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-light border text-center py-4">
+              <i class="bi bi-journal-x fs-3 d-block mb-2 text-muted"></i>
+              Tidak ada materi yang sesuai dengan filter pencarian Anda.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      materiGrid.innerHTML = filtered.map((m) => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card-so h-100 d-flex flex-column">
+            <img src="${escapeHtml(m.thumbnail_url || 'assets/img/placeholder-card.svg')}" alt="${escapeHtml(m.judul)}" class="card-thumb-so" onerror="this.src='assets/img/placeholder-card.svg'">
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="badge badge-so-blue align-self-start mb-2">${escapeHtml(m.kategori)}</span>
+              <h2 class="h5 fw-bold mb-2">${escapeHtml(m.judul)}</h2>
+              <p class="small text-muted flex-grow-1 mb-3">${escapeHtml(m.deskripsi)}</p>
+              <a href="${escapeHtml(m.file_url)}" target="_blank" rel="noopener noreferrer"
+                 class="btn btn-so-primary btn-sm align-self-start btn-open-materi"
+                 data-judul="${escapeHtml(m.judul)}">
+                <i class="bi bi-cloud-arrow-down me-1"></i>Buka / Unduh Materi
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      materiGrid.querySelectorAll('.btn-open-materi').forEach((link) => {
+        link.addEventListener('click', () => {
+          trackVisit('materi.html', `Klik Materi: ${link.dataset.judul}`);
+        });
+      });
+    }
+
+    async function loadMateri() {
+      if (!isSupabaseConfigured()) {
+        renderFallbackBanner('main');
+        allMateri = DUMMY_MATERI;
+        renderMateri();
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('materi')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      allMateri = error ? DUMMY_MATERI : (data || []);
+      renderMateri();
+    }
+
+    searchInput.addEventListener('input', renderMateri);
+    kategoriSelect.addEventListener('change', renderMateri);
+
+    await initNavbarAuth();
+    await loadMateri();
+    trackVisit('materi.html');
+  </script>
+</body>
+</html>
+

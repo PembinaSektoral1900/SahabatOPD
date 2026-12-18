@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARMADA — SAHABAT OPD</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-sahabat-opd.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-so sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/img/logo-sahabat-opd.svg" alt="Logo SAHABAT OPD" width="34" height="34">
+        <span>SAHABAT OPD</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="materi.html">Pembelajaran</a></li>
+          <li class="nav-item"><a class="nav-link" href="kegiatan.html">Kegiatan</a></li>
+          <li class="nav-item"><a class="nav-link active" href="armada.html">ARMADA</a></li>
+        </ul>
+        <div id="navAuthArea" class="d-flex align-items-center">
+          <a href="login.html" class="btn btn-so-gold btn-sm px-3">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header-so">
+      <div class="container">
+        <span class="badge bg-warning text-dark fw-semibold mb-2">Asistensi &amp; Konsultasi Statistik</span>
+        <h1 class="h2 fw-bold mb-1">Layanan ARMADA</h1>
+        <p class="text-white-50 mb-0">Akselerasi Pendampingan Metadata, Rekomendasi Statistik, dan Pembinaan Teknis OPD.</p>
+      </div>
+    </header>
+
+    <section class="py-5">
+      <div class="container">
+        <!-- 3 Kartu Aksi Utama ARMADA -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="card-so p-4 h-100 d-flex flex-column">
+              <div class="icon-box-so bg-primary bg-opacity-10 text-primary mb-3">
+                <i class="bi bi-calendar-plus-fill"></i>
+              </div>
+              <h2 class="h5 fw-bold mb-2">Ajukan Permohonan</h2>
+              <p class="small text-muted flex-grow-1">
+                OPD dapat mengajukan jadwal sesi konsultasi atau asistensi teknis terkait ROMANTIK, metadata INDAH/SIRUSA, maupun EPSS.
+              </p>
+              <button type="button" class="btn btn-so-primary btn-sm align-self-start" data-bs-toggle="modal" data-bs-target="#permohonanModal">
+                <i class="bi bi-send me-1"></i>Ajukan Sesi ARMADA
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-so p-4 h-100 d-flex flex-column">
+              <div class="icon-box-so bg-danger bg-opacity-10 text-danger mb-3">
+                <i class="bi bi-chat-square-heart-fill"></i>
+              </div>
+              <h2 class="h5 fw-bold mb-2">Respon Feedback</h2>
+              <p class="small text-muted flex-grow-1">
+                Berikan umpan balik atas kualitas pendampingan sesi ARMADA yang telah dilaksanakan guna peningkatan layanan pembinaan.
+              </p>
+              <a href="#daftar-sesi" class="btn btn-so-accent btn-sm align-self-start">
+                <i class="bi bi-check2-circle me-1"></i>Pilih Sesi untuk Feedback
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-so p-4 h-100 d-flex flex-column">
+              <div class="icon-box-so bg-warning bg-opacity-25 text-warning-emphasis mb-3">
+                <i class="bi bi-file-earmark-ruled-fill"></i>
+              </div>
+              <h2 class="h5 fw-bold mb-2">Panduan &amp; Metadata</h2>
+              <p class="small text-muted flex-grow-1">
+                Pelajari standar penyusunan metadata kegiatan, variabel, dan indikator sebelum mengikuti sesi pendampingan ARMADA.
+              </p>
+              <a href="materi.html?kategori=Kualitas%20Data" class="btn btn-so-gold btn-sm align-self-start">
+                <i class="bi bi-book me-1"></i>Buka Panduan Metadata
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Sesi ARMADA -->
+        <div id="daftar-sesi" class="card-so p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+              <span class="section-eyebrow">Riwayat &amp; Jadwal Sesi</span>
+              <h2 class="h4 section-title mb-0">Daftar Sesi ARMADA</h2>
+            </div>
+            <div class="input-group" style="max-width: 300px;">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input type="search" id="searchArmada" class="form-control form-control-sm" placeholder="Cari kode sesi / nama OPD...">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Kode Sesi</th>
+                  <th>Nama OPD</th>
+                  <th>Tanggal</th>
+                  <th class="text-end">Tautan Sesi</th>
+                </tr>
+              </thead>
+              <tbody id="armadaTableBody">
+                <tr>
+                  <td colspan="4" class="text-center py-4 text-muted">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>Memuat daftar sesi ARMADA...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Info Permohonan ARMADA -->
+  <div class="modal fade" id="permohonanModal" tabindex="-1" aria-labelledby="permohonanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="permohonanModalLabel">Ajukan Permohonan Sesi ARMADA</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">
+            Untuk menjadwalkan sesi pendampingan ARMADA bersama Tim Pembina Statistik Sektoral BPS Provinsi Kepulauan Bangka Belitung, silakan siapkan informasi berikut:
+          </p>
+          <ul class="small mb-3">
+            <li>Nama OPD &amp; Narahubung (PIC Produsen Data).</li>
+            <li>Topik pendampingan (ROMANTIK, Metadata INDAH/SIRUSA, Standar Data, atau EPSS).</li>
+            <li>Usulan tanggal dan mode pelaksanaan (Luring / Daring).</li>
+          </ul>
+          <div class="alert alert-info small mb-0">
+            <i class="bi bi-info-circle me-1"></i>
+            Hubungi Tim Pembinaan Statistik Sektoral BPS Prov. Kep. Bangka Belitung atau ajukan melalui surat/formulir resmi yang telah disepakati bersama Walidata.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-so">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <span>&copy; 2026 SAHABAT OPD — BPS Provinsi Kepulauan Bangka Belitung.</span>
+      <a href="index.html">Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { supabase, isSupabaseConfigured } from './assets/js/config.js';
+    import { initNavbarAuth } from './assets/js/auth.js';
+    import { trackVisit } from './assets/js/tracker.js';
+    import { formatTanggalID, escapeHtml, renderFallbackBanner } from './assets/js/utils.js';
+    import { DUMMY_ARMADA } from './assets/js/dummy-data.js';
+
+    let allSessions = [];
+    const searchInput = document.getElementById('searchArmada');
+    const tbody = document.getElementById('armadaTableBody');
+
+    function renderSessions() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allSessions.filter((s) =>
+        !q ||
+        (s.kode_sesi || '').toLowerCase().includes(q) ||
+        (s.nama_opd || '').toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Belum ada sesi ARMADA yang cocok.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s) => `
+        <tr>
+          <td><span class="badge badge-so-navy px-2 py-1">${escapeHtml(s.kode_sesi)}</span></td>
+          <td class="fw-semibold">${escapeHtml(s.nama_opd)}</td>
+          <td class="text-muted small">${formatTanggalID(s.tanggal)}</td>
+          <td class="text-end">
+            <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+              ${s.materi_url ? `<a href="${escapeHtml(s.materi_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>Materi</a>` : ''}
+              ${s.metadata_url ? `<a href="${escapeHtml(s.metadata_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm"><i class="bi bi-database me-1"></i>Metadata</a>` : ''}
+              ${s.feedback_url ? `<a href="${escapeHtml(s.feedback_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger btn-sm"><i class="bi bi-chat-dots me-1"></i>Feedback</a>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadSessions() {
+      if (!isSupabaseConfigured()) {
+        renderFallbackBanner('main');
+        allSessions = DUMMY_ARMADA;
+        renderSessions();
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('armada_sessions')
+        .select('*')
+        .order('tanggal', { ascending: false });
+
+      allSessions = error ? DUMMY_ARMADA : (data || []);
+      renderSessions();
+    }
+
+    searchInput.addEventListener('input', renderSessions);
+
+    await initNavbarAuth();
+    await loadSessions();
+    trackVisit('armada.html');
+  </script>
+</body>
+</html>
+
